@@ -30,6 +30,7 @@ import java.util.List;
 @Table(name = "pokemon")
 public class Pokemon {
 
+    // 포켓몬 안녕
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @EqualsAndHashCode.Include
