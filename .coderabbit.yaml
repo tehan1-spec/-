@@ -1,0 +1,78 @@
+language: ko  # 한국어로 리뷰 받기
+
+reviews:
+  # 자동 리뷰 활성화
+  auto_review: true
+
+  # 리뷰 범위
+  review:
+    - "**/*.java"
+    - "**/*.kt"
+    - "**/*.sql"
+    - "**/*.xml"
+
+  # 제외할 파일
+  exclude:
+    - "**/*Test.java"
+    - "**/generated/**"
+    - "**/build/**"
+    - "**/target/**"
+
+  # 리뷰 포커스
+  focus:
+    - security        # 보안 이슈
+    - performance     # 성능 최적화
+    - best_practices  # 베스트 프랙티스
+    - code_smell      # 코드 스멜
+    - bugs            # 버그 탐지
+
+# 리뷰 레벨
+review_level: detailed  # simple, detailed, comprehensive
+
+# Spring Boot 프로젝트 설정
+project_type: spring_boot
+
+# 커스텀 규칙
+custom_rules:
+  - name: "JPA Entity 검증"
+    pattern: "@Entity"
+    check:
+      - "equals/hashCode 구현 확인"
+      - "toString 순환 참조 확인"
+      - "양방향 연관관계 헬퍼 메서드 확인"
+
+  - name: "Controller 검증"
+    pattern: "@RestController"
+    check:
+      - "예외 처리 확인"
+      - "ResponseEntity 사용 확인"
+      - "DTO 변환 확인"
+
+  - name: "Service 검증"
+    pattern: "@Service"
+    check:
+      - "@Transactional 사용 확인"
+      - "비즈니스 로직 분리 확인"
+
+# 자동 수정 제안
+auto_fix:
+  enabled: true
+  safe_only: true  # 안전한 수정만 제안
+
+# 포켓몬 도감 프로젝트 특화
+pokemon_rules:
+  - name: "포켓몬 데이터 검증"
+    check:
+      - "도감 번호 유니크 제약조건"
+      - "타입 최대 2개 검증"
+      - "스탯 범위 (0-255) 검증"
+
+  - name: "진화 체인 검증"
+    check:
+      - "순환 참조 방지"
+      - "진화 조건 유효성"
+
+  - name: "타입 상성 검증"
+    check:
+      - "18가지 타입 모두 처리"
+      - "배율 계산 정확도"
