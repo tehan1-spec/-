@@ -1,0 +1,14 @@
+# 프로젝트 컨텍스트 (Project Context)
+- 이 프로젝트는 **Spring Boot 3.2** 및 **Java 17** 기반의 포켓몬 도감 시스템입니다.
+- 빌드 도구는 **Gradle**을 사용하며, 패키지 루트는 `com.pokemon.pokedex`입니다.
+
+# 기술 스택 및 규칙 (Tech Stack & Rules)
+- **DB**: PostgreSQL을 사용하며, JPA(Hibernate)를 통해 접근합니다.
+- **Lombok**: 모든 Entity와 DTO에는 Lombok 어노테이션(`@Getter`, `@NoArgsConstructor` 등)을 적극 활용하세요.
+- **Entity 규칙**: `jakarta.persistence` 패키지를 사용하고, 테이블 매핑 시 명시적인 네이밍 컨벤션을 따르세요.
+- **API 스타일**: RESTful API 원칙을 준수하며, 응답은 JSON 형식을 유지합니다.
+
+# 절대 금지 사항 (Strict Restrictions)
+- Maven 관련 설정(`pom.xml`)이나 구버전 Java 문법을 제안하지 마세요.
+- 다른 프로젝트의 환경 설정이나 버전 정보를 참조하여 코드를 생성하지 마세요.
+- 별도의 요청이 없다면 성경 구절이나 프로젝트와 관계없는 개인적인 맥락은 포함하지 마세요.
